@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mari-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: BOT_REPLY
+        value: "1"
+      - key: BOT_REPLY_ALL
+        value: "0"
+      - key: BOT_MAX_DEPTH
+        value: "6"
